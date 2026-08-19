@@ -26,10 +26,11 @@ function createZoom(
     element.classList.remove("mtnz-hidden");
     element.classList.add("mtnz-visible");
 
-    requestAnimationFrame(() => {
-      element.style.opacity = "1";
-      element.style.transform = "translate(0, 0) scale(1)";
-    });
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        element.style.opacity = "1";
+        element.style.transform = "translate(0, 0) scale(1)";
+      }));
   };
 }
 

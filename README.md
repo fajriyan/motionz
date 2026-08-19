@@ -1,6 +1,6 @@
 # mtnz
 
-<img src="/public/favicon.png" style="width:100px">
+<img src="https://raw.githubusercontent.com/fajriyan/mtnz-kit/main/public/favicon.png" style="width:100px">
 
 mtnz adalah library TypeScript ringan untuk membuat animasi elemen DOM masuk
 ke viewport menggunakan `IntersectionObserver`.
@@ -221,7 +221,7 @@ seperti berikut:
 </script>
 ```
 
-> Ganti versi `0.0.1` dengan versi yang sesuai bila sudah dipublikasikan.
+> Ganti versi `0.x.x` dengan versi yang sesuai bila sudah dipublikasikan.
 
 ### Script tag UMD
 

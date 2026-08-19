@@ -20,10 +20,11 @@ function createFlip(transformStart: string): MtnzAnimation {
     element.classList.remove("mtnz-hidden");
     element.classList.add("mtnz-visible");
 
-    requestAnimationFrame(() => {
-      element.style.opacity = "1";
-      element.style.transform = "rotateX(0) rotateY(0)";
-    });
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        element.style.opacity = "1";
+        element.style.transform = "rotateX(0) rotateY(0)";
+      }));
   };
 }
 
