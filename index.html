@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mtnz-kit · Preview Animasi</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      background: rgba(13, 17, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    header h1 { font-size: 1.1rem; margin: 0; margin-right: auto; }
+    header .tag { color: var(--muted); font-size: 0.85rem; }
+    button {
+      background: var(--accent);
+      color: #0d1117;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero {
+      text-align: center;
+      padding: 5rem 1rem 3rem;
+    }
+    .hero h2 { font-size: 1.8rem; margin: 0 0 0.6rem; }
+    .hero p { color: var(--muted); margin: 0 auto; max-width: 600px; }
+
+    .category {
+      padding: 2rem 1.5rem 0;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .category h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin: 0 0 0.5rem;
+    }
+
+    /* tiap animasi = 1 viewport penuh */
+    .stage {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: min(420px, 80vw);
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .box code { font-size: 1.1rem; color: var(--accent); }
+    .box span { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+    .stage .label { color: var(--muted); font-size: 0.85rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mtnz-kit</h1>
+    <span class="tag" id="count"></span>
+    <button class="secondary" id="replay">Putar ulang</button>
+  </header>
+
+  <div class="hero">
+    <h2>Preview Semua Animasi</h2>
+    <p>
+      Gulir ke bawah — setiap animasi menempati 1 layar penuh (100vh) agar
+      terlihat jelas. Tekan <strong>Putar ulang</strong> untuk mengulang dari awal.
+    </p>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    Didukung oleh
+    <a href="https://github.com/fajriyan/mtnz-kit" style="color:var(--accent)">mtnz-kit</a>
+    via CDN jsDelivr.
+  </footer>
+
+  <!-- pakai build lokal (sudah diperbaiki); ganti ke CDN jsDelivr setelah `npm publish` versi baru -->
+  <script src="./dist/mtnz.umd.js"></script>
+  <script>
+    const categories = [
+      { title: "Fade", items: [
+        "fade", "fade-up", "fade-down", "fade-left", "fade-right",
+        "fade-up-right", "fade-up-left", "fade-down-right", "fade-down-left",
+      ]},
+      { title: "Flip", items: [
+        "flip-up", "flip-down", "flip-left", "flip-right",
+      ]},
+      { title: "Slide", items: [
+        "slide-up", "slide-down", "slide-left", "slide-right",
+      ]},
+      { title: "Zoom In", items: [
+        "zoom-in", "zoom-in-up", "zoom-in-down", "zoom-in-left", "zoom-in-right",
+      ]},
+      { title: "Zoom Out", items: [
+        "zoom-out", "zoom-out-up", "zoom-out-down", "zoom-out-left", "zoom-out-right",
+      ]},
+    ];
+
+    const main = document.getElementById("main");
+    const total = categories.reduce((n, c) => n + c.items.length, 0);
+    document.getElementById("count").textContent = total + " animasi · 5 kategori";
+
+    categories.forEach((cat) => {
+      const wrap = document.createElement("section");
+      wrap.className = "category";
+      const h = document.createElement("h3");
+      h.textContent = cat.title;
+      wrap.appendChild(h);
+      main.appendChild(wrap);
+
+      cat.items.forEach((name) => {
+        const stage = document.createElement("div");
+        stage.className = "stage";
+        stage.innerHTML = `
+          <div class="box" data-motion="${name}">
+            <code>${name}</code><span>mtnz</span>
+          </div>
+          <div class="label">data-motion="${name}"</div>`;
+        main.appendChild(stage);
+      });
+    });
+
+    function start() {
+      mtnz.init({ once: false });
+    }
+    start();
+
+    document.getElementById("replay").addEventListener("click", () => {
+      mtnz.destroy();
+      start();
+    });
+  </script>
+</body>
+</html>
