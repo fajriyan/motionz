@@ -5,6 +5,17 @@
 mtnz adalah library TypeScript ringan untuk membuat animasi elemen DOM masuk
 ke viewport menggunakan `IntersectionObserver`.
 
+Preview Animasi : https://fajriyan.github.io/mtnz-kit
+
+![Last Commit](https://img.shields.io/github/last-commit/fajriyan/mtnz-kit?label=last%20update)
+![Stars](https://img.shields.io/github/stars/fajriyan/mtnz-kit?style=flat)
+![Forks](https://img.shields.io/github/forks/fajriyan/mtnz-kit?style=flat)
+![Watchers](https://img.shields.io/github/watchers/fajriyan/mtnz-kit?style=flat)
+![Issues](https://img.shields.io/github/issues/fajriyan/mtnz-kit)
+![Pull Requests](https://img.shields.io/github/issues-pr/fajriyan/mtnz-kit)
+![Repo Size](https://img.shields.io/github/repo-size/fajriyan/mtnz-kit)
+[![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-red)](https://github.com/sponsors/fajriyan)
+
 ## Fitur
 
 - Animasi otomatis ketika elemen muncul di viewport
@@ -131,8 +142,8 @@ tetap dikelola library seperti animasi bawaan:
 
 ```ts
 mtnz.register("slide", {
-  opacity: 0,
-  transform: "translateX(-24px)",
+   opacity: 0,
+   transform: "translateX(-24px)",
 });
 
 mtnz.init();
