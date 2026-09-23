@@ -7,7 +7,7 @@ export interface MtnzOptions {
   animation?: string;
 }
 
-export type MtnzAnimation = (
-  element: HTMLElement,
-  options: MtnzOptions,
-) => void;
+export interface MtnzAnimation {
+  transform?: string;
+  opacity?: number;
+}

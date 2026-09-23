@@ -126,16 +126,13 @@ animasi.
 
 ### 5. Animasi kustom
 
-```ts
-mtnz.register("slide", (element, options) => {
-   element.style.opacity = "0";
-   element.style.transform = "translateX(-24px)";
-   element.style.transition = `opacity ${options.duration ?? 600}ms ${options.easing ?? "ease-out"} ${options.delay ?? 0}ms, transform ${options.duration ?? 600}ms ${options.easing ?? "ease-out"} ${options.delay ?? 0}ms`;
+Mendaftarkan state awal animasi (transform & opacity). Transisi dan trigger
+tetap dikelola library seperti animasi bawaan:
 
-   requestAnimationFrame(() => {
-      element.style.opacity = "1";
-      element.style.transform = "translateX(0)";
-   });
+```ts
+mtnz.register("slide", {
+  opacity: 0,
+  transform: "translateX(-24px)",
 });
 
 mtnz.init();
@@ -166,7 +163,8 @@ Lalu di HTML:
 ### `mtnz.register(name, animation)`
 
 - `name`: nama animasi.
-- `animation`: fungsi `(element, options) => void`.
+- `animation`: state awal `{ transform?, opacity? }` yang diterapkan sebelum
+  elemen masuk viewport.
 
 ## Opsi `mtnzOptions`
 
@@ -187,12 +185,7 @@ Lalu di HTML:
 - `src/core/Observer.ts` — wrapper IntersectionObserver
 - `src/core/Parser.ts` — parsing atribut data
 - `src/core/Registry.ts` — registry animasi
-- `src/animations/fade.ts` — animasi fade & directional variants
-- `src/animations/flip.ts` — animasi flip
-- `src/animations/slide.ts` — animasi slide
-- `src/animations/zoom.ts` — animasi zoom-in & zoom-out
-- `src/types/mtnzOptions.ts` — tipe TypeScript
-- `src/styles/mtnz.css` — utilitas gaya animasi
+- `src/styles/mtnz.css` — state awal & transisi semua animasi bawaan
 
 ## Build
 

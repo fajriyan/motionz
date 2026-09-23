@@ -1,10 +1,140 @@
-.mtnz-hidden {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+[data-motion],
+[data-mtnz] {
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
 }
 
-.mtnz-visible {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
+/* group base: fade & zoom start invisible (sama seperti AOS) */
+[data-motion^="fade"],
+[data-mtnz^="fade"],
+[data-motion^="zoom"],
+[data-mtnz^="zoom"] {
+  opacity: 0;
+}
+
+/* flip group: matikan backface agar tidak terlihat tembus */
+[data-motion^="flip"],
+[data-mtnz^="flip"] {
+  backface-visibility: hidden;
+}
+
+/* ---------- initial state per animasi (persistent, = elemen dalam keadaan ini saat menunggu trigger) ---------- */
+
+[data-motion="fade-up"],
+[data-mtnz="fade-up"] {
+  transform: translateY(100px);
+}
+[data-motion="fade-down"],
+[data-mtnz="fade-down"] {
+  transform: translateY(-100px);
+}
+[data-motion="fade-left"],
+[data-mtnz="fade-left"] {
+  transform: translateX(100px);
+}
+[data-motion="fade-right"],
+[data-mtnz="fade-right"] {
+  transform: translateX(-100px);
+}
+[data-motion="fade-up-right"],
+[data-mtnz="fade-up-right"] {
+  transform: translate(-100px, 100px);
+}
+[data-motion="fade-up-left"],
+[data-mtnz="fade-up-left"] {
+  transform: translate(100px, 100px);
+}
+[data-motion="fade-down-right"],
+[data-mtnz="fade-down-right"] {
+  transform: translate(-100px, -100px);
+}
+[data-motion="fade-down-left"],
+[data-mtnz="fade-down-left"] {
+  transform: translate(100px, -100px);
+}
+
+[data-motion="zoom-in"],
+[data-mtnz="zoom-in"] {
+  transform: scale(0.6);
+}
+[data-motion="zoom-in-up"],
+[data-mtnz="zoom-in-up"] {
+  transform: translateY(100px) scale(0.6);
+}
+[data-motion="zoom-in-down"],
+[data-mtnz="zoom-in-down"] {
+  transform: translateY(-100px) scale(0.6);
+}
+[data-motion="zoom-in-left"],
+[data-mtnz="zoom-in-left"] {
+  transform: translateX(100px) scale(0.6);
+}
+[data-motion="zoom-in-right"],
+[data-mtnz="zoom-in-right"] {
+  transform: translateX(-100px) scale(0.6);
+}
+[data-motion="zoom-out"],
+[data-mtnz="zoom-out"] {
+  transform: scale(1.2);
+}
+[data-motion="zoom-out-up"],
+[data-mtnz="zoom-out-up"] {
+  transform: translateY(100px) scale(1.2);
+}
+[data-motion="zoom-out-down"],
+[data-mtnz="zoom-out-down"] {
+  transform: translateY(-100px) scale(1.2);
+}
+[data-motion="zoom-out-left"],
+[data-mtnz="zoom-out-left"] {
+  transform: translateX(100px) scale(1.2);
+}
+[data-motion="zoom-out-right"],
+[data-mtnz="zoom-out-right"] {
+  transform: translateX(-100px) scale(1.2);
+}
+
+[data-motion="slide-up"],
+[data-mtnz="slide-up"] {
+  transform: translateY(100%);
+}
+[data-motion="slide-down"],
+[data-mtnz="slide-down"] {
+  transform: translateY(-100%);
+}
+[data-motion="slide-left"],
+[data-mtnz="slide-left"] {
+  transform: translateX(100%);
+}
+[data-motion="slide-right"],
+[data-mtnz="slide-right"] {
+  transform: translateX(-100%);
+}
+
+[data-motion="flip-up"],
+[data-mtnz="flip-up"] {
+  transform: perspective(2500px) rotateX(-100deg);
+}
+[data-motion="flip-down"],
+[data-mtnz="flip-down"] {
+  transform: perspective(2500px) rotateX(100deg);
+}
+[data-motion="flip-left"],
+[data-mtnz="flip-left"] {
+  transform: perspective(2500px) rotateY(-100deg);
+}
+[data-motion="flip-right"],
+[data-mtnz="flip-right"] {
+  transform: perspective(2500px) rotateY(100deg);
+}
+
+/* ---------- state animate (ditambah JS saat elemen masuk viewport) ---------- */
+
+[data-motion].mtnz-animate,
+[data-mtnz].mtnz-animate {
+  opacity: 1;
+  transform: none;
+}
+[data-motion^="flip"].mtnz-animate,
+[data-mtnz^="flip"].mtnz-animate {
+  transform: perspective(2500px) rotateX(0) rotateY(0);
 }

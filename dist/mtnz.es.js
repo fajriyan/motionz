@@ -48,73 +48,21 @@ var n = class {
 		this.observer.disconnect();
 	}
 }, o = {
-	duration: 600,
-	delay: 0,
-	easing: "ease-out"
-};
-function s(e) {
-	return (t, n) => {
-		let r = n.duration ?? o.duration, i = n.delay ?? o.delay, a = n.easing ?? o.easing;
-		t.style.opacity = "0", t.style.transform = e, t.style.transition = `opacity ${r}ms ${a} ${i}ms, transform ${r}ms ${a} ${i}ms`, t.classList.remove("mtnz-hidden"), t.classList.add("mtnz-visible"), requestAnimationFrame(() => requestAnimationFrame(() => {
-			t.style.opacity = "1", t.style.transform = "translate(0, 0)";
-		}));
-	};
-}
-var c = s("translateY(16px)"), l = s("translateY(-16px)"), u = s("translateX(16px)"), d = s("translateX(-16px)"), f = s("translate(-16px, 16px)"), p = s("translate(16px, 16px)"), m = s("translate(-16px, -16px)"), h = s("translate(16px, -16px)"), g = c, _ = {
-	duration: 600,
-	delay: 0,
-	easing: "ease-out"
-};
-function v(e) {
-	return (t, n) => {
-		let r = n.duration ?? _.duration, i = n.delay ?? _.delay, a = n.easing ?? _.easing;
-		t.style.opacity = "0", t.style.transform = e, t.style.transition = `opacity ${r}ms ${a} ${i}ms, transform ${r}ms ${a} ${i}ms`, t.classList.remove("mtnz-hidden"), t.classList.add("mtnz-visible"), requestAnimationFrame(() => requestAnimationFrame(() => {
-			t.style.opacity = "1", t.style.transform = "rotateX(0) rotateY(0)";
-		}));
-	};
-}
-var y = v("rotateX(90deg)"), b = v("rotateX(-90deg)"), x = v("rotateY(-90deg)"), S = v("rotateY(90deg)"), C = {
-	duration: 600,
-	delay: 0,
-	easing: "ease-out"
-};
-function w(e) {
-	return (t, n) => {
-		let r = n.duration ?? C.duration, i = n.delay ?? C.delay, a = n.easing ?? C.easing;
-		t.style.opacity = "0", t.style.transform = e, t.style.transition = `opacity ${r}ms ${a} ${i}ms, transform ${r}ms ${a} ${i}ms`, t.classList.remove("mtnz-hidden"), t.classList.add("mtnz-visible"), requestAnimationFrame(() => requestAnimationFrame(() => {
-			t.style.opacity = "1", t.style.transform = "translate(0, 0)";
-		}));
-	};
-}
-var T = w("translateY(100%)"), E = w("translateY(-100%)"), D = w("translateX(100%)"), O = w("translateX(-100%)"), k = {
-	duration: 600,
-	delay: 0,
-	easing: "ease-out"
-}, A = .6, j = 1.2;
-function M(e, t) {
-	return (n, r) => {
-		let i = r.duration ?? k.duration, a = r.delay ?? k.delay, o = r.easing ?? k.easing;
-		n.style.opacity = "0", n.style.transform = `${e} scale(${t})`.trim(), n.style.transition = `opacity ${i}ms ${o} ${a}ms, transform ${i}ms ${o} ${a}ms`, n.classList.remove("mtnz-hidden"), n.classList.add("mtnz-visible"), requestAnimationFrame(() => requestAnimationFrame(() => {
-			n.style.opacity = "1", n.style.transform = "translate(0, 0) scale(1)";
-		}));
-	};
-}
-var N = M("", A), P = M("translateY(16px)", A), F = M("translateY(-16px)", A), I = M("translateX(-16px)", A), L = M("translateX(16px)", A), R = M("", j), z = M("translateY(16px)", j), B = M("translateY(-16px)", j), V = M("translateX(16px)", j), H = M("translateX(-16px)", j), U = {
 	once: !0,
 	offset: 0,
 	duration: 600,
 	delay: 0,
 	easing: "ease-out",
 	animation: "fade"
-}, W = new class {
+}, s = new class {
 	constructor() {
-		this.observer = null, this.options = { ...U }, this.initialized = !1;
+		this.observer = null, this.options = { ...o }, this.initialized = !1;
 	}
 	init(e = {}) {
 		this.options = {
-			...U,
+			...o,
 			...e
-		}, this.initialized ||= (this.register("fade", g), this.register("fade-up", c), this.register("fade-down", l), this.register("fade-left", u), this.register("fade-right", d), this.register("fade-up-right", f), this.register("fade-up-left", p), this.register("fade-down-right", m), this.register("fade-down-left", h), this.register("flip-up", y), this.register("flip-down", b), this.register("flip-left", x), this.register("flip-right", S), this.register("slide-up", T), this.register("slide-down", E), this.register("slide-left", D), this.register("slide-right", O), this.register("zoom-in", N), this.register("zoom-in-up", P), this.register("zoom-in-down", F), this.register("zoom-in-left", I), this.register("zoom-in-right", L), this.register("zoom-out", R), this.register("zoom-out-up", z), this.register("zoom-out-down", B), this.register("zoom-out-left", V), this.register("zoom-out-right", H), !0), this.refresh();
+		}, this.initialized ||= !0, this.refresh();
 	}
 	refresh() {
 		this.observer?.disconnect(), this.observer = new a((e) => this.handleIntersect(e), {
@@ -123,7 +71,7 @@ var N = M("", A), P = M("translateY(16px)", A), F = M("translateY(-16px)", A), I
 		}), this.observer.observeAll(this.collectMotionElements());
 	}
 	destroy() {
-		this.observer?.disconnect(), this.observer = null, this.initialized = !1;
+		this.observer?.disconnect(), this.observer = null, this.initialized = !1, document.querySelectorAll("[data-mtnz], [data-motion]").forEach((e) => e.classList.remove("mtnz-animate"));
 	}
 	register(e, t) {
 		i.register(e, t);
@@ -131,28 +79,32 @@ var N = M("", A), P = M("translateY(16px)", A), F = M("translateY(-16px)", A), I
 	collectMotionElements() {
 		let e = Array.from(document.querySelectorAll("[data-mtnz], [data-motion]"));
 		return e.forEach((e) => {
-			e.classList.add("mtnz-hidden"), e.style.opacity = "0", e.style.willChange = "opacity, transform";
+			e.classList.remove("mtnz-animate");
+			let t = n.parseElementOptions(e, this.options), r = t.duration ?? 600, a = t.delay ?? 0, o = t.easing ?? "ease-out";
+			e.style.transition = `opacity ${r}ms ${o} ${a}ms, transform ${r}ms ${o} ${a}ms`;
+			let s = t.animation ?? e.dataset.motion ?? e.dataset.mtnz ?? "fade", c = i.get(s);
+			c && (e.style.opacity = c.opacity?.toString() ?? "", e.style.transform = c.transform ?? "");
 		}), e;
 	}
 	handleIntersect(e) {
 		let t = e.target;
 		if (!e.isIntersecting) return;
-		let r = n.parseElementOptions(t, this.options), a = r.animation ?? t.dataset.motion ?? t.dataset.mtnz ?? "fade";
-		(i.get(a) ?? i.get("fade"))?.(t, r), (r.once ?? !0) && this.observer?.unobserve(t);
+		let r = n.parseElementOptions(t, this.options), a = r.once ?? !0, o = r.animation ?? t.dataset.motion ?? t.dataset.mtnz ?? "fade";
+		i.get(o) && (t.style.opacity = "", t.style.transform = ""), a || (t.classList.remove("mtnz-animate"), t.offsetHeight), t.classList.add("mtnz-animate"), a && this.observer?.unobserve(t);
 	}
-}(), G = new class {
+}(), c = new class {
 	init(e = {}) {
-		W.init(e);
+		s.init(e);
 	}
 	refresh() {
-		W.refresh();
+		s.refresh();
 	}
 	destroy() {
-		W.destroy();
+		s.destroy();
 	}
 	register(e, t) {
-		W.register(e, t);
+		s.register(e, t);
 	}
 }();
 //#endregion
-export { G as default };
+export { c as default };
