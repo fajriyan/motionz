@@ -48,7 +48,12 @@ class Engine {
 
     document
       .querySelectorAll<HTMLElement>("[data-mtnz], [data-motion]")
-      .forEach((element) => element.classList.remove("mtnz-animate"));
+      .forEach((element) => {
+        element.style.transition = "none";
+        element.classList.remove("mtnz-animate");
+        element.style.transform = "";
+        element.style.opacity = "";
+      });
   }
 
   public register(name: string, animation: MtnzAnimation): void {
@@ -99,8 +104,11 @@ class Engine {
     }
 
     if (!once) {
+      const transition = element.style.transition;
+      element.style.transition = "none";
       element.classList.remove("mtnz-animate");
       void element.offsetHeight;
+      element.style.transition = transition;
     }
 
     element.classList.add("mtnz-animate");

@@ -71,7 +71,9 @@ var n = class {
 		}), this.observer.observeAll(this.collectMotionElements());
 	}
 	destroy() {
-		this.observer?.disconnect(), this.observer = null, this.initialized = !1, document.querySelectorAll("[data-mtnz], [data-motion]").forEach((e) => e.classList.remove("mtnz-animate"));
+		this.observer?.disconnect(), this.observer = null, this.initialized = !1, document.querySelectorAll("[data-mtnz], [data-motion]").forEach((e) => {
+			e.style.transition = "none", e.classList.remove("mtnz-animate"), e.style.transform = "", e.style.opacity = "";
+		});
 	}
 	register(e, t) {
 		i.register(e, t);
@@ -90,7 +92,11 @@ var n = class {
 		let t = e.target;
 		if (!e.isIntersecting) return;
 		let r = n.parseElementOptions(t, this.options), a = r.once ?? !0, o = r.animation ?? t.dataset.motion ?? t.dataset.mtnz ?? "fade";
-		i.get(o) && (t.style.opacity = "", t.style.transform = ""), a || (t.classList.remove("mtnz-animate"), t.offsetHeight), t.classList.add("mtnz-animate"), a && this.observer?.unobserve(t);
+		if (i.get(o) && (t.style.opacity = "", t.style.transform = ""), !a) {
+			let e = t.style.transition;
+			t.style.transition = "none", t.classList.remove("mtnz-animate"), t.offsetHeight, t.style.transition = e;
+		}
+		t.classList.add("mtnz-animate"), a && this.observer?.unobserve(t);
 	}
 }(), c = new class {
 	init(e = {}) {
