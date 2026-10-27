@@ -6,8 +6,9 @@ export default defineConfig({
       lib: {
          entry: path.resolve(__dirname, "src/index.ts"),
          name: "mtnz",
-         formats: ["es", "umd"],
-         fileName: (format) => `mtnz.${format}.js`,
+         formats: ["es", "cjs", "umd"],
+         fileName: (format) =>
+            format === "cjs" ? "mtnz.cjs" : `mtnz.${format}.js`,
       },
       rollupOptions: {
          external: [],
