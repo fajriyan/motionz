@@ -10,8 +10,4 @@ export default class Registry {
   public static get(name: string): MtnzAnimation | undefined {
     return registry.get(name);
   }
-
-  public static has(name: string): boolean {
-    return registry.has(name);
-  }
 }

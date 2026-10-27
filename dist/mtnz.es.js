@@ -1,6 +1,6 @@
 //#region src/core/Parser.ts
 function e(e, t) {
-	return e === void 0 ? t : e === "true" || e === "1";
+	return e === void 0 ? t : !/^(false|0|no|off)$/i.test(e.trim());
 }
 function t(e, t) {
 	if (e === void 0 || e.trim() === "") return t;
@@ -29,9 +29,6 @@ var n = class {
 	static get(e) {
 		return r.get(e);
 	}
-	static has(e) {
-		return r.has(e);
-	}
 }, a = class {
 	constructor(e, t) {
 		this.observer = new IntersectionObserver((t) => {
@@ -56,47 +53,67 @@ var n = class {
 	animation: "fade"
 }, s = new class {
 	constructor() {
-		this.observer = null, this.options = { ...o }, this.initialized = !1;
+		this.observers = /* @__PURE__ */ new Map(), this.options = { ...o };
 	}
 	init(e = {}) {
-		this.options = {
+		if (this.options = {
 			...o,
 			...e
-		}, this.initialized ||= !0, this.refresh();
+		}, typeof IntersectionObserver > "u") {
+			this.revealAll();
+			return;
+		}
+		this.refresh();
 	}
 	refresh() {
-		this.observer?.disconnect(), this.observer = new a((e) => this.handleIntersect(e), {
-			rootMargin: `${this.options.offset ?? 0}px 0px ${this.options.offset ?? 0}px 0px`,
-			threshold: .1
-		}), this.observer.observeAll(this.collectMotionElements());
+		this.disconnectObservers(), this.collectMotionElements().forEach((e) => {
+			let t = n.parseElementOptions(e, this.options).offset ?? 0, r = this.observers.get(t);
+			r || (r = new a((e) => this.handleIntersect(e), {
+				rootMargin: `${t}px 0px ${t}px 0px`,
+				threshold: .1
+			}), this.observers.set(t, r)), r.observeAll([e]);
+		});
 	}
 	destroy() {
-		this.observer?.disconnect(), this.observer = null, this.initialized = !1, document.querySelectorAll("[data-mtnz], [data-motion]").forEach((e) => {
-			e.style.transition = "none", e.classList.remove("mtnz-animate"), e.style.transform = "", e.style.opacity = "";
+		this.disconnectObservers(), document.querySelectorAll("[data-mtnz], [data-motion]").forEach((e) => {
+			e.style.transition = "none", e.style.opacity = "", e.style.transform = "", e.classList.remove("mtnz-animate"), e.classList.add("mtnz-done"), e.offsetHeight, e.style.removeProperty("transition");
 		});
 	}
 	register(e, t) {
 		i.register(e, t);
 	}
+	disconnectObservers() {
+		this.observers.forEach((e) => e.disconnect()), this.observers.clear();
+	}
+	revealAll() {
+		document.querySelectorAll("[data-mtnz], [data-motion]").forEach((e) => {
+			e.style.transition = "none", e.style.opacity = "", e.style.transform = "", e.classList.add("mtnz-animate"), e.offsetHeight, e.style.removeProperty("transition");
+		});
+	}
 	collectMotionElements() {
 		let e = Array.from(document.querySelectorAll("[data-mtnz], [data-motion]"));
 		return e.forEach((e) => {
-			e.classList.remove("mtnz-animate");
-			let t = n.parseElementOptions(e, this.options), r = t.duration ?? 600, a = t.delay ?? 0, o = t.easing ?? "ease-out";
-			e.style.transition = `opacity ${r}ms ${o} ${a}ms, transform ${r}ms ${o} ${a}ms`;
-			let s = t.animation ?? e.dataset.motion ?? e.dataset.mtnz ?? "fade", c = i.get(s);
-			c && (e.style.opacity = c.opacity?.toString() ?? "", e.style.transform = c.transform ?? "");
+			if (e.classList.contains("mtnz-animate")) {
+				e.classList.remove("mtnz-done");
+				return;
+			}
+			let t = n.parseElementOptions(e, this.options), r = t.animation ?? "fade";
+			(e.dataset.motion ?? e.dataset.mtnz) || e.setAttribute(e.hasAttribute("data-motion") ? "data-motion" : "data-mtnz", r);
+			let a = t.duration ?? 600, o = t.delay ?? 0, s = t.easing ?? "ease-out";
+			e.style.transition = "none", e.classList.remove("mtnz-done");
+			let c = i.get(r);
+			c && (e.style.opacity = c.opacity?.toString() ?? "", e.style.transform = c.transform ?? ""), e.offsetHeight, e.style.transition = `opacity ${a}ms ${s} ${o}ms, transform ${a}ms ${s} ${o}ms`;
 		}), e;
 	}
 	handleIntersect(e) {
 		let t = e.target;
 		if (!e.isIntersecting) return;
-		let r = n.parseElementOptions(t, this.options), a = r.once ?? !0, o = r.animation ?? t.dataset.motion ?? t.dataset.mtnz ?? "fade";
-		if (i.get(o) && (t.style.opacity = "", t.style.transform = ""), !a) {
+		let r = n.parseElementOptions(t, this.options), a = r.once ?? !0, o = r.animation ?? "fade", s = i.get(o);
+		if (!a) {
 			let e = t.style.transition;
-			t.style.transition = "none", t.classList.remove("mtnz-animate"), t.offsetHeight, t.style.transition = e;
+			t.style.transition = "none", t.classList.remove("mtnz-animate"), s && (t.style.opacity = s.opacity?.toString() ?? "", t.style.transform = s.transform ?? ""), t.offsetHeight, t.style.transition = e;
 		}
-		t.classList.add("mtnz-animate"), a && this.observer?.unobserve(t);
+		s && (t.style.opacity = "", t.style.transform = ""), t.classList.add("mtnz-animate"), a && this.observers.forEach((e) => e.unobserve(t));
 	}
 }(), c = new class {
 	init(e = {}) {

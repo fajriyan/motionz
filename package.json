@@ -2,21 +2,22 @@
    "name": "mntz-kit",
    "version": "0.0.5",
    "description": "A lightweight motion helper for DOM entry animations.",
-   "main": "./dist/mtnz.umd.js",
+   "main": "./dist/mtnz.cjs",
    "module": "./dist/mtnz.es.js",
    "types": "./dist/index.d.ts",
    "unpkg": "./dist/mtnz.umd.js",
    "jsdelivr": "./dist/mtnz.umd.js",
    "exports": {
       ".": {
+         "types": "./dist/index.d.ts",
          "import": "./dist/mtnz.es.js",
-         "default": "./dist/mtnz.umd.js"
+         "require": "./dist/mtnz.cjs"
       }
    },
    "scripts": {
       "dev": "vite",
-      "build:types": "tsc -p tsconfig.json --emitDeclarationOnly",
-      "build": "npm run build:types && vite build",
+      "build:types": "tsc -p tsconfig.json --emitDeclarationOnly && node scripts/clean-types.mjs",
+      "build": "vite build && npm run build:types",
       "watch": "tsc -w -p tsconfig.json",
       "test": "vitest run",
       "publish:npm": "npm publish",

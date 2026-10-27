@@ -138,3 +138,30 @@
 [data-mtnz^="flip"].mtnz-animate {
   transform: perspective(2500px) rotateX(0) rotateY(0);
 }
+
+/* state setelah destroy: tetap tampil tanpa bergantung pada observer */
+[data-motion].mtnz-done,
+[data-mtnz].mtnz-done {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion],
+  [data-mtnz] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* tanpa JavaScript, jangan sembunyikan konten */
+/* ponytail: browser lama tanpa dukungan `scripting` tetap hidden; upgrade ke gate class .mtnz-js kalau perlu */
+@media (scripting: none) {
+  [data-motion],
+  [data-mtnz] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

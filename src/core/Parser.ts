@@ -8,7 +8,7 @@ function parseBoolean(
     return fallback;
   }
 
-  return value === "true" || value === "1";
+  return !/^(false|0|no|off)$/i.test(value.trim());
 }
 
 function parseNumber(
